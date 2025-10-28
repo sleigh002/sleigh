@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 178 269" style="enable-background:new 0 0 178 269;">
+  <!-- 画布紧贴样式最外侧：两个等边三角形上下拼接，左右和上下都严丝合缝 -->
+  <!-- 上半部分三角形，倒置（旋转180度），顶边贴画布顶边，左右贴边 -->
+  <g transform="rotate(180,89,67)">
+    <polygon points="89,0 178,134 0,134"
+      stroke="currentColor" stroke-width="6" fill="none"/>
+  </g>
+  <!-- 下半部分三角形，下顶点贴画布底边，左右与上一致 -->
+  <g transform="translate(0,134)">
+    <polygon points="89,0 178,134 0,134"
+      stroke="currentColor" stroke-width="6" fill="none"/>
+  </g>
+  <!-- 斜直线：保持端点正好碰到画布四边 -->
+  <line x1="0" y1="221" x2="178" y2="48" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+  <!-- 箭头：沿斜直线方向向右上平移2px，起点变为(1.094,219.771)，其它点都平移同一向量 -->
+  <polyline points="21.878,206.87 1.094,219.771 14.094,199.153"
+    fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

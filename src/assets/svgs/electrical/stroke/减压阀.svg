@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_图层_1" data-name="图层 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 392">
+  <!-- 方框居中，canvas中心点(105,196)，方框中心点(70+130/2,80+130/2)=(135,145)。需要整体下移51，左移30，让中心重合 -->
+  <g transform="translate(-30,51)">
+    <!-- 左上虚线框 -->
+    <line x1="20" y1="50" x2="90" y2="50" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-dasharray="50,32"/>
+    <line x1="20" y1="50" x2="20" y2="170" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-dasharray="60,35"/>
+    <line x1="20" y1="170" x2="90" y2="170" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-dasharray="50,32"/>
+    <!--<line x1="90" y1="50" x2="90" y2="170" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-dasharray="60,35"/> -->
+
+    <!-- 主体轮廓方框（右半有弹簧） -->
+    <rect x="70" y="80" width="130" height="130" stroke="currentColor" stroke-width="10" fill="none"/>
+    <!-- 中间的竖直线（代替原来的左侧细条方框） -->
+    <line x1="98" y1="80" x2="98" y2="210" stroke="currentColor" stroke-width="7"/>
+    <!-- 箭头：三角形已整体向上平移2px，上顶点为(98,207)，底边左右点(91,193)、(105,193)，等腰三角形，底长14px，高14px，方向朝上 -->
+    <polygon points="98,207 91,193 105,193" fill="none" stroke-width="7"/>
+    <!-- 垂直贯穿流道 -->
+    <line x1="135" y1="10" x2="135" y2="80" stroke="currentColor" stroke-width="10"/>
+    <line x1="135" y1="210" x2="135" y2="390" stroke="currentColor" stroke-width="10"/>
+    <!-- 箭头（粗实线） 
+    <line x1="135" y1="80" x2="135" y2="180" stroke="currentColor" stroke-width="11"/>
+    <polygon points="127,158 143,158 135,200" fill="currentColor"/>-->
+    <!-- 右侧锯齿弹簧 
+    <polyline points="200,150 215,190 185,190 215,240 185,240 200,270" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>-->
+
+    <!-- 右上斜小线 -->
+    <line x1="120" y1="35" x2="135" y2="80" stroke="currentColor" stroke-width="10" stroke-linecap="round"/>
+  </g>
+</svg>

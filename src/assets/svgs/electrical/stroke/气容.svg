@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg width="120" height="282" viewBox="0 0 120 282" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- 圆柱外形 -->
+  <path d="M20 25
+           Q20 5, 60 5
+           Q100 5, 100 25
+           L100 257
+           Q100 277, 60 277
+           Q20 277, 20 257
+           Z"
+        stroke="currentColor"
+        stroke-width="7"
+        fill="white"
+  />
+</svg>

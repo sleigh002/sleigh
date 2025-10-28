@@ -1,0 +1,18 @@
+<svg id="_图层_1" data-name="图层 1"
+     xmlns="http://www.w3.org/2000/svg"
+     viewBox="71 78 312 204"
+     class="component-shape"
+     style="fill:currentColor;stroke:currentColor;stroke-width:8;stroke-linejoin:round;stroke-linecap:round;">
+  
+  <!-- 环形矩形 -->
+  <path class="outer-shape"
+        d="M127,80h200v100h-200z 
+           M137,90h180v80h-180z"
+        fill-rule="evenodd"/>
+
+  <!-- 环形梯形 -->
+  <path class="outer-shape"
+        d="M127,180h200l50,100h-300z 
+           M137,190h180l35,80h-250z"
+        fill-rule="evenodd"/>
+</svg>

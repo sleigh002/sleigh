@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 273" fill="none" style="enable-background:new 0 0 184 273;">
+  <!-- 画布紧贴样式最外侧：两组三角形紧贴上下边界，左右刚好顶到0与184 -->
+  <!-- 上半部分（大三角形和内部小三角形，旋转180度，使其下顶点与下半部分上顶点重合） -->
+  <!-- 上半部分的大三角形和下半部分大三角形下顶点应重合于y=137 -->
+  <!-- 所以原上半部分基线是y=126，变更y中心 -->
+  <!-- 计算：让上半部分下顶点(原y=126)移到y=137，即整体向下平移137-126=11 -->
+  <g transform="rotate(180,92,68) translate(0,-11)">
+    <polygon points="92,10 174,126 10,126" stroke="currentColor" stroke-width="6" fill="blue"/>
+    <polygon points="92,32 156,116 28,116" stroke="currentColor" stroke-width="3" fill="blue"/>
+  </g>
+  <!-- 下半部分（不变，直接顶到底部，y=137起始） -->
+  <g transform="translate(0,137)">
+    <polygon points="92,10 174,126 10,126" stroke="currentColor" stroke-width="6" fill="blue"/>
+    <polygon points="92,32 156,116 28,116" stroke="currentColor" stroke-width="3" fill="blue"/>
+  </g>
+</svg>

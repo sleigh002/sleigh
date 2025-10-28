@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" id="图层_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     x="0px" y="0px" viewBox="0 0 222 336" style="enable-background:new 0 0 222 336;" xml:space="preserve">
+  <!-- 上半部分：大三角形和内部小三角形，旋转180度 -->
+  <g transform="rotate(180,111,84)">
+    <!-- 外三角形（顶点和底边紧贴画布） -->
+    <polygon points="111,0 222,168 0,168"
+      stroke="currentColor" stroke-width="6" fill="none"/>
+    <!-- 内三角形（同内缩比例保持，下缘与底边紧贴画布） -->
+    <polygon points="111,32 192,155 30,155"
+      stroke="currentColor" stroke-width="3" fill="none"/>
+  </g>
+
+  <!-- 下半部分：再绘制一个大三角形和小三角形，整体向下严丝合缝衔接 -->
+  <g transform="translate(0,168)">
+    <polygon points="111,0 222,168 0,168"
+      stroke="currentColor" stroke-width="6" fill="none"/>
+    <polygon points="111,32 192,155 30,155"
+      stroke="currentColor" stroke-width="3" fill="none"/>
+    <!-- 水平横线紧贴左侧、并横跨全部画布右侧，使用line并设置样式与大三角形一致 -->
+    <line x1="111" y1="0" x2="222" y2="0" stroke="currentColor" stroke-width="6" fill="none"/>
+    <!-- 竖线紧贴右侧画布，使用line并设置样式与大三角形一致，线宽+3=9px -->
+    <line x1="222" y1="-80" x2="222" y2="100" stroke="currentColor" stroke-width="9" fill="none"/>
+  </g>
+</svg>
