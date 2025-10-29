@@ -3,24 +3,65 @@
     <el-tab-pane label="配置" name="config">
       <el-collapse v-model="activeNames" accordion>
         <el-collapse-item title="边界和属性" name="1">
-          <el-form label-width="60px" label-position="left">
+          <el-form label-width="80px" label-position="left">
             <el-form-item label="标题" size="small">
               <el-input size="small" v-model="item_title"></el-input>
             </el-form-item>
-            <el-form-item label="x轴坐标" size="small">
-              <el-input-number
-                size="small"
-                v-model="item_binfo_left"
-                @change="emits('addHistory')"
-              ></el-input-number>
-            </el-form-item>
-            <el-form-item label="y轴坐标" size="small">
-              <el-input-number
-                size="small"
-                v-model="item_binfo_top"
-                @change="emits('addHistory')"
-              ></el-input-number>
-            </el-form-item>
+
+            <!-- 线条坐标显示 - 显示绝对坐标 -->
+            <template v-if="is_line">
+              <el-divider content-position="left">起点坐标(绝对)</el-divider>
+              <el-form-item label="起点X" size="small">
+                <el-input-number
+                  size="small"
+                  v-model="absolute_start_x"
+                  @change="emits('addHistory')"
+                ></el-input-number>
+              </el-form-item>
+              <el-form-item label="起点Y" size="small">
+                <el-input-number
+                  size="small"
+                  v-model="absolute_start_y"
+                  @change="emits('addHistory')"
+                ></el-input-number>
+              </el-form-item>
+              <el-divider content-position="left">终点坐标(绝对)</el-divider>
+              <el-form-item label="终点X" size="small">
+                <el-input-number
+                  size="small"
+                  v-model="absolute_end_x"
+                  @change="emits('addHistory')"
+                ></el-input-number>
+              </el-form-item>
+              <el-form-item label="终点Y" size="small">
+                <el-input-number
+                  size="small"
+                  v-model="absolute_end_y"
+                  @change="emits('addHistory')"
+                ></el-input-number>
+              </el-form-item>
+
+              <!-- 可选：显示相对坐标供参考 -->
+            </template>
+
+            <!-- 非线条的坐标显示 -->
+            <template v-else>
+              <el-form-item label="x轴坐标" size="small">
+                <el-input-number
+                  size="small"
+                  v-model="item_binfo_left"
+                  @change="emits('addHistory')"
+                ></el-input-number>
+              </el-form-item>
+              <el-form-item label="y轴坐标" size="small">
+                <el-input-number
+                  size="small"
+                  v-model="item_binfo_top"
+                  @change="emits('addHistory')"
+                ></el-input-number>
+              </el-form-item>
+            </template>
+
             <el-form-item label="宽度" size="small" v-if="!is_line">
               <el-input-number
                 size="small"
@@ -105,7 +146,8 @@ import {
   type UploadFile,
   ElMessage,
   ElCollapse,
-  ElCollapseItem
+  ElCollapseItem,
+  ElDivider
 } from 'element-plus';
 import type { IDoneJson } from '@/components/mt-edit/store/types';
 import SelectItemPropsSetting from './select-item-props-setting.vue';
@@ -291,6 +333,117 @@ const item_events = computed({
     });
   }
 });
+
+// ============ 绝对坐标计算属性 ============
+// 起点绝对坐标 X
+const absolute_start_x = computed({
+  get: () => {
+    const binfo_left = selectItemSettingProps.itemJson?.binfo.left ?? 0;
+    const relative_x = selectItemSettingProps.itemJson?.props?.point_position?.val?.[0]?.x ?? 0;
+    return binfo_left + relative_x;
+  },
+  set: (value) => {
+    // 修改起点绝对坐标时，需要同时调整 binfo.left 和所有点的相对位置
+    const currentBinfoLeft = selectItemSettingProps.itemJson?.binfo.left ?? 0;
+    const offset = value - absolute_start_x.value;
+
+    // 更新 binfo.left
+    const newBinfoLeft = currentBinfoLeft + offset;
+
+    emits('update:itemJson', {
+      ...selectItemSettingProps.itemJson,
+      binfo: {
+        ...selectItemSettingProps.itemJson?.binfo,
+        left: newBinfoLeft
+      }
+    });
+  }
+});
+
+// 起点绝对坐标 Y
+const absolute_start_y = computed({
+  get: () => {
+    const binfo_top = selectItemSettingProps.itemJson?.binfo.top ?? 0;
+    const relative_y = selectItemSettingProps.itemJson?.props?.point_position?.val?.[0]?.y ?? 0;
+    return binfo_top + relative_y;
+  },
+  set: (value) => {
+    const currentBinfoTop = selectItemSettingProps.itemJson?.binfo.top ?? 0;
+    const offset = value - absolute_start_y.value;
+
+    const newBinfoTop = currentBinfoTop + offset;
+
+    emits('update:itemJson', {
+      ...selectItemSettingProps.itemJson,
+      binfo: {
+        ...selectItemSettingProps.itemJson?.binfo,
+        top: newBinfoTop
+      }
+    });
+  }
+});
+
+// 终点绝对坐标 X
+const absolute_end_x = computed({
+  get: () => {
+    const binfo_left = selectItemSettingProps.itemJson?.binfo.left ?? 0;
+    const relative_x = selectItemSettingProps.itemJson?.props?.point_position?.val?.[1]?.x ?? 0;
+    return binfo_left + relative_x;
+  },
+  set: (value) => {
+    // 修改终点绝对坐标时，只需要修改 point_position[1] 的相对坐标
+    const binfo_left = selectItemSettingProps.itemJson?.binfo.left ?? 0;
+    const newRelativeX = value - binfo_left;
+
+    const currentPoints = selectItemSettingProps.itemJson?.props?.point_position?.val || [];
+    const newPoints = [...currentPoints];
+    if (newPoints[1]) {
+      newPoints[1] = { ...newPoints[1], x: newRelativeX };
+    }
+
+    emits('update:itemJson', {
+      ...selectItemSettingProps.itemJson,
+      props: {
+        ...selectItemSettingProps.itemJson?.props,
+        point_position: {
+          ...selectItemSettingProps.itemJson?.props?.point_position,
+          val: newPoints
+        }
+      }
+    });
+  }
+});
+
+// 终点绝对坐标 Y
+const absolute_end_y = computed({
+  get: () => {
+    const binfo_top = selectItemSettingProps.itemJson?.binfo.top ?? 0;
+    const relative_y = selectItemSettingProps.itemJson?.props?.point_position?.val?.[1]?.y ?? 0;
+    return binfo_top + relative_y;
+  },
+  set: (value) => {
+    const binfo_top = selectItemSettingProps.itemJson?.binfo.top ?? 0;
+    const newRelativeY = value - binfo_top;
+
+    const currentPoints = selectItemSettingProps.itemJson?.props?.point_position?.val || [];
+    const newPoints = [...currentPoints];
+    if (newPoints[1]) {
+      newPoints[1] = { ...newPoints[1], y: newRelativeY };
+    }
+
+    emits('update:itemJson', {
+      ...selectItemSettingProps.itemJson,
+      props: {
+        ...selectItemSettingProps.itemJson?.props,
+        point_position: {
+          ...selectItemSettingProps.itemJson?.props?.point_position,
+          val: newPoints
+        }
+      }
+    });
+  }
+});
+
 const hasDeviceBindSlot = computed(() => {
   return !!slots.deviceBind;
 });

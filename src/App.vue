@@ -1,18 +1,119 @@
 <script setup lang="ts">
 import { leftAsideStore } from '@/export';
-import demo from '/svgs/demo.svg?raw';
+
+// ============ 电气符号组件配置 ============
+const electricalComponentConfig: Record<string, any> = {
+  推力器: {
+    状态: {
+      type: 'select',
+      val: '关',
+      title: '开或关',
+      options: [
+        { label: '开', value: '开' },
+        { label: '关', value: '关' }
+      ]
+    },
+    电流: {
+      type: 'input',
+      val: '0',
+      title: '电流 (mA)'
+    },
+    电压: {
+      type: 'input',
+      val: '0',
+      title: '电压 (V)'
+    },
+    推力: {
+      type: 'input',
+      val: '0',
+      title: '推力 (mN)'
+    },
+    流量: {
+      type: 'input',
+      val: '0',
+      title: '流量 (PaL/s)'
+    },
+    压力: {
+      type: 'input',
+      val: '0',
+      title: '压力 (Pa)'
+    }
+  },
+  贮箱: {
+    容积: {
+      type: 'input',
+      val: '0',
+      title: '容积 (立方米)'
+    },
+    压力: {
+      type: 'input',
+      val: '0',
+      title: '压力 (Pa)'
+    }
+  },
+  电磁阀: {
+    状态: {
+      type: 'select',
+      val: '关',
+      title: '开或关',
+      options: [
+        { label: '开', value: '开' },
+        { label: '关', value: '关' }
+      ]
+    },
+    电流: {
+      type: 'input',
+      val: '0',
+      title: '电流 (mA)'
+    },
+    电压: {
+      type: 'input',
+      val: '0',
+      title: '电压 (V)'
+    }
+  },
+  减压阀: {
+    状态: {
+      type: 'select',
+      val: '关',
+      title: '开或关',
+      options: [
+        { label: '开', value: '开' },
+        { label: '关', value: '关' }
+      ]
+    },
+    电流: {
+      type: 'input',
+      val: '0',
+      title: '电流 (mA)'
+    },
+    电压: {
+      type: 'input',
+      val: '0',
+      title: '电压 (V)'
+    }
+  }
+};
+
+// ============ 批量注册电气符号 ============
 const electrical_modules_files = import.meta.glob('./assets/svgs/electrical/**.svg', {
   eager: true,
   as: 'raw'
 });
+
 const electrical_stroke_modules_files = import.meta.glob('./assets/svgs/electrical/stroke/**.svg', {
   eager: true,
   as: 'raw'
 });
+
 const electrical_register_config: any = [];
+
+// 处理 electrical 目录
 for (const key in electrical_modules_files) {
-  //根据路径获取svg文件名
   const name = key.split('/').pop()!.split('.')[0];
+
+  const extraProps = electricalComponentConfig[name] || {};
+
   electrical_register_config.push({
     id: name,
     title: name,
@@ -24,13 +125,18 @@ for (const key in electrical_modules_files) {
         type: 'color',
         val: '#FF0000',
         title: '填充色'
-      }
+      },
+      ...extraProps
     }
   });
 }
+
+// 处理 electrical/stroke 目录
 for (const key in electrical_stroke_modules_files) {
-  //根据路径获取svg文件名
   const name = key.split('/').pop()!.split('.')[0];
+
+  const extraProps = electricalComponentConfig[name] || {};
+
   electrical_register_config.push({
     id: name,
     title: name,
@@ -43,11 +149,17 @@ for (const key in electrical_stroke_modules_files) {
         type: 'color',
         val: '#00ff00',
         title: '边框色'
-      }
+      },
+      ...extraProps
     }
   });
 }
+
 leftAsideStore.registerConfig('电气符号', electrical_register_config);
+
+// ============ 开发测试用组件 ============
+import demo from '/svgs/demo.svg?raw';
+
 leftAsideStore.registerConfig('开发测试用', [
   {
     id: 'demo',

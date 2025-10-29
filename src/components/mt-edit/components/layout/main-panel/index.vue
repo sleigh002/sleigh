@@ -80,6 +80,10 @@
   </div>
 </template>
 <script setup lang="ts">
+// ============ 新增导入 ============
+import { useTopologyStore } from '@/stores/topology';
+
+// ============ 原有导入 ============
 import { globalStore } from '@/components/mt-edit/store/global';
 import { leftAsideStore } from '@/components/mt-edit/store/left-aside';
 import { ElMessage } from 'element-plus';
@@ -117,6 +121,10 @@ import ContextMenu from '@/components/mt-edit/components/context-menu/index.vue'
 import { contextMenuStore } from '@/components/mt-edit/store/context-menu';
 import DrawLineRender from '@/components/mt-edit/components/draw-line-render/index.vue';
 import { configStore } from '@/components/mt-edit/store/config';
+
+// ============ 新增 topology store ============
+const topologyStore = useTopologyStore();
+
 type MainPanelProps = {
   groupEnabled: boolean;
   unGroupEnabled: boolean;
@@ -187,6 +195,8 @@ const draw_line_init_data: IDoneJson = {
   events: []
 };
 const draw_line_data = ref<IDoneJson>(objectDeepClone(draw_line_init_data));
+
+// ============ 修改 onDrop 函数 ============
 const onDrop = (e: DragEvent | TouchEvent, isTouch?: boolean) => {
   beginListenerKeyDown();
   if (globalStore.lock && globalStore.intention === 'create') {
@@ -243,10 +253,20 @@ const onDrop = (e: DragEvent | TouchEvent, isTouch?: boolean) => {
   const is_vertical_line = deep_find_cfg.id === 'sys-line';
   // 竖线
   const is_horizontal_line = deep_find_cfg.id === 'sys-line-vertical';
+
+  // ============ 新增：生成唯一ID ============
+  const uniqueId = topologyStore.generateComponentId(deep_find_cfg.id);
+
+  if (!uniqueId) {
+    ElMessage.error('请先选择卫星');
+    return;
+  }
+  // =========================================
+
   //根据配置创建图形
   const { realityX, realityY } = getRealityXY(e, canvasAreaRef.value?.getBoundingClientRect());
   const create_item: IDoneJson = {
-    id: deep_find_cfg.id + '-' + randomString(),
+    id: uniqueId, // ✅ 使用生成的唯一ID
     title: deep_find_cfg.title,
     type: deep_find_cfg.type,
     binfo: {
@@ -279,6 +299,7 @@ const onDrop = (e: DragEvent | TouchEvent, isTouch?: boolean) => {
   globalStore.setCreateItemInfo(null);
   cacheStore.addHistory(done_json_temp);
 };
+
 const onDragOver = (e: DragEvent) => {
   e.preventDefault();
 };
@@ -484,23 +505,11 @@ const onItemMove = ({ move_item_bounding_info, move_binfo }: onItemMoveParams) =
     globalStore.guideCfg.y = y_info;
     // 吸附
     if (move_x != 0 && globalStore.canvasCfg.adsorp) {
-      // 把当前移动的所有组件吸附到最近的点上
-      // globalStore.done_json.forEach((f) => {
-      //   if (globalStore.selected_items_id.includes(f.id)) {
-      //     f.binfo.left += move_x;
-      //   }
-      // });
       globalStore.adsorp_diff.x = move_x;
     } else {
       globalStore.adsorp_diff.x = 0;
     }
     if (move_y != 0 && globalStore.canvasCfg.adsorp) {
-      // 把当前移动的所有组件吸附到最近的点上
-      // globalStore.done_json.forEach((f) => {
-      //   if (globalStore.selected_items_id.includes(f.id)) {
-      //     f.binfo.top += move_y;
-      //   }
-      // });
       globalStore.adsorp_diff.y = move_y;
     } else {
       globalStore.adsorp_diff.y = 0;
@@ -1204,19 +1213,31 @@ const stopListenerKeyDown = () => {
 const onCanvasMove = () => {
   is_need_recal_center.value = true;
 };
+
+// ============ 修改 onDrawLineEnd 函数 ============
 /**
  * 绘制线结束事件
  * @param line_item 绘制好的线
  */
 const onDrawLineEnd = (line_item: IDoneJson) => {
+  // ============ 新增：生成唯一ID ============
+  const uniqueId = topologyStore.generateComponentId(line_item.tag!);
+
+  if (!uniqueId) {
+    ElMessage.error('请先选择卫星');
+    return;
+  }
+  // =========================================
+
   const done_json_temp = [...globalStore.done_json];
-  const new_line_item = { ...line_item, id: line_item.tag + '-' + randomString() };
+  const new_line_item = { ...line_item, id: uniqueId }; // ✅ 使用生成的唯一ID
   done_json_temp.push(new_line_item);
   globalStore.setGlobalStoreDoneJson(done_json_temp);
   globalStore.setSingleSelect(new_line_item.id);
   globalStore.setIntention('none');
   cacheStore.addHistory(done_json_temp);
 };
+
 onMounted(() => {
   beginListenerKeyDown();
 });

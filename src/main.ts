@@ -1,4 +1,5 @@
 import { createApp } from 'vue';
+import { createPinia } from 'pinia';
 import App from './App.vue';
 import './assets/main.css';
 import router from './router/index';
@@ -7,6 +8,8 @@ import MyInput from '@/components/test/my-input/index.vue';
 import CustomDemo from '@/components/test/custom-demo/index.vue';
 import PieCharts from '@/components/test/pie-charts/index.vue';
 const app = createApp(App);
+const pinia = createPinia(); // ✅ 创建 Pinia 实例
+app.use(pinia); // ✅ 使用 Pinia
 app.use(router);
 app.component('my-input', MyInput);
 app.component('my-button', MyButton);
